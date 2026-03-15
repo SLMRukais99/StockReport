@@ -21,3 +21,19 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# .gitignore for pos-frontend
+
+
+
+# Environment variables - NEVER PUSH
+.env
+.env.local
+.env.production
+
+# Build output
+build/
+
+# OS files
+.DS_Store
+Thumbs.db

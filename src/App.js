@@ -1,25 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Layout from "./components/Layout";
+import ConnectPage from "./pages/ConnectPage";
+import DashboardPage from "./pages/DashboardPage";
+import StockPage from "./pages/StockPage";
+import SalesPage from "./pages/SalesPage";
+import VoidsPage from "./pages/VoidsPage";
 
-function App() {
+export default function App() {
+  // Global report data — shared across all pages
+  const [report, setReport] = useState(null);
+  const [source, setSource] = useState(null); // { type: "gdrive"|"dropbox"|"local", param }
+
+  const handleReportLoaded = (data, src) => {
+    setReport(data);
+    setSource(src);
+  };
+
+  const handleDisconnect = () => {
+    setReport(null);
+    setSource(null);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <Routes>
+      {/* No report loaded → show connect page */}
+      {!report && (
+        <Route
+          path="*"
+          element={<ConnectPage onReportLoaded={handleReportLoaded} />}
+        />
+      )}
+
+      {/* Report loaded → show full app */}
+      {report && (
+        <Route
+          element={
+            <Layout
+              report={report}
+              source={source}
+              onDisconnect={handleDisconnect}
+            />
+          }
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Route path="/"          element={<DashboardPage report={report} source={source} />} />
+          <Route path="/stock"     element={<StockPage report={report} source={source} />} />
+          <Route path="/sales"     element={<SalesPage report={report} />} />
+          <Route path="/voids"     element={<VoidsPage report={report} />} />
+          <Route path="*"          element={<Navigate to="/" replace />} />
+        </Route>
+      )}
+    </Routes>
   );
 }
-
-export default App;

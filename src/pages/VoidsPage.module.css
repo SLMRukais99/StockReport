@@ -1,0 +1,74 @@
+/* VoidsPage.module.css */
+.page { display: flex; flex-direction: column; gap: 1rem; }
+
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.pill {
+  display: flex; flex-direction: column;
+  padding: 10px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  min-width: 120px;
+}
+
+.pillDanger { border-color: rgba(192,57,43,0.25); background: var(--danger-bg); }
+.pillWarn   { border-color: rgba(201,122,26,0.25); background: var(--warn-bg); }
+
+.pillLabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--border-md); }
+.pillValue { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+.pillDanger .pillValue { color: var(--danger); }
+.pillWarn .pillValue   { color: var(--warn); }
+
+.tableWrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tableTitle { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink); }
+.tableCount { font-size: 12px; color: var(--border-md); font-family: var(--font-mono); }
+
+.table { width: 100%; border-collapse: collapse; }
+
+.table thead tr { background: var(--paper); }
+
+.table th {
+  padding: 9px 14px; text-align: left;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--border-md);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+
+.table tbody tr:last-child { border-bottom: none; }
+.table tbody tr:hover { background: var(--paper); }
+
+.table td { padding: 10px 14px; font-size: 13px; color: var(--ink); vertical-align: middle; }
+
+.right { text-align: right !important; }
+.mono  { font-family: var(--font-mono); font-size: 12px; }
+.dim   { color: var(--border-md); font-size: 12px; }
+.danger { color: var(--danger); font-weight: 600; }
+.productName { font-weight: 500; }
+
+.badge {
+  font-size: 11px; font-weight: 600; padding: 3px 8px;
+  border-radius: 5px; font-family: var(--font-mono);
+}
+
+.confirmed { background: var(--danger-bg); color: var(--danger); }
+.pending   { background: var(--warn-bg);   color: var(--warn); }
+
+.empty { text-align: center; padding: 3rem; color: var(--border-md); font-size: 13px; }
